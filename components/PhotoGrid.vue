@@ -10,6 +10,7 @@
           <div class="overflow-hidden rounded-lg bg-gray-900 h-full relative">
             <div v-if="!loadedIds.has(photo.id)" class="absolute inset-0 bg-gray-800 animate-pulse" />
             <img
+              :ref="(el) => checkAlreadyLoaded(el, photo.id)"
               :src="photo.url"
               :alt="photo.filename"
               :width="photo.width"
@@ -80,6 +81,15 @@ const loadedIds = reactive(new Set<string>())
 
 function markLoaded(id: string) {
   loadedIds.add(id)
+}
+
+// With SSR the <img> is in the server HTML, so the browser can finish loading it
+// before Vue hydrates and attaches @load. That load event is then never seen, and the
+// image would stay hidden behind the skeleton. Check the element's state directly too.
+function checkAlreadyLoaded(el: unknown, id: string) {
+  if (el instanceof HTMLImageElement && el.complete && !loadedIds.has(id)) {
+    markLoaded(id)
+  }
 }
 
 function computeSpans(columnWidth: number) {
