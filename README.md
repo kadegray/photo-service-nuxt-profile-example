@@ -44,9 +44,13 @@ A demo portfolio site built with [Nuxt 3](https://nuxt.com) and [photo-service-v
 
 This example supports all three Nuxt rendering modes. Edit `nuxt.config.ts` to switch:
 
-**SSR (default)** — Server-side rendering, no extra config needed.
+> **Photo URLs expire.** The Photo Service API returns presigned S3 URLs that are valid for 1 hour.
+> SPA and SSR fetch them fresh on every visit. SSG or any prerender/ISR/long `swr` route rule saves
+> them into the HTML at build time, so every image breaks about an hour after each deploy.
 
-**SPA** — Single-page app:
+**SSR** — Server-side rendering. Remove `ssr: false` from `nuxt.config.ts`, then `npm run build` and run `node .output/server/index.mjs`.
+
+**SPA (current setting, static hosting)** — Single-page app. Deploy with `npm run generate` and serve `.output/public`:
 
 ```ts
 export default defineNuxtConfig({

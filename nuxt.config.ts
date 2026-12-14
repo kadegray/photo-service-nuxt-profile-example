@@ -18,9 +18,11 @@ export default defineNuxtConfig({
 
   /*
   * SPA - Single-page App
-  * Add this in addition to the modules and photoService
+  * Photos are fetched in the browser on every visit. The API returns presigned
+  * S3 URLs that expire after 1 hour, so they must not be baked in at build time.
+  * Deploy with `npm run generate` and serve .output/public as a static site.
   */
-  // ssr: false,
+  ssr: false,
 
   /*
   * SSG - Static Site Generation
